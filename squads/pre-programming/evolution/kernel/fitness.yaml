@@ -1,0 +1,16 @@
+# Pre-Programming LEAF kernel — FROZEN. fitness = gate_pass_rate (first-pass).
+# Hashed by evolution/harness_lock.py (self field excluded: metric_hash).
+fitness_metric: "gate_pass_rate"
+fitness_direction: "maximize"
+fitness_formula: "first_pass_gates / total_gates over last N"
+acceptance_threshold: 0.88
+# CONFORMANCE KPI (internal-checklist). Per ULTRAPLAN §6.4: must be paired with >=1
+# external-outcome KPI before it is allowed to DRIVE fitness (not just be logged).
+conformance: true
+external_outcome_pair: "rework_rate (pending instrumentation)"
+# ENFORCED contract (not just a comment): while conformance==true and the external pair is pending,
+# this KPI may be LOGGED but must NOT drive L1/L2 selection. fitness.py annotates drives_fitness;
+# selection.py/guard refuse to use a metric with drives_fitness:false. Hashed into the kernel.
+drives_fitness: false
+ema_alpha: 0.2
+metric_hash: "sha256:c929cf8f246a061d8660e976ad1d507eaf84ec4d5cdbdb7905e0d9eb04364683"

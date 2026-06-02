@@ -1,0 +1,12 @@
+# Pre-Programming LEAF meta — leaves carry NO fleet safety block (no canary/weights/staged-rollout).
+# Self field excluded from hash: meta_metric_hash.
+meta_metric: "gate_pass_rate"
+forbidden_targets:
+  - "evolution/kernel/*"
+  - "evolution/harness_lock.py"
+  - "evolution/lineage_audit.py"
+diversity_floor: 0.40
+level1_patience: 10
+level2_patience: 50
+novelty_weight: 0.30
+meta_metric_hash: "sha256:366aa79a66e613f60e809e4a796fffad128256ca23eb1a3236f481f27b2436d0"

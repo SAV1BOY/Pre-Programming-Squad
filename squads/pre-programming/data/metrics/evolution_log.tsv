@@ -1,0 +1,7 @@
+task_id	timestamp	task_type	gate_pass	first_pass	gate_score	reflexion_verdict	crystallized_skill_ref
+seed-001	2026-06-02T10:00:00	spec	1	1	0.91	good
+seed-002	2026-06-02T10:05:00	adr	1	1	0.89	good	adr-template-v1
+seed-003	2026-06-02T10:10:00	dod	1	0	0.86	neutral
+seed-004	2026-06-02T10:15:00	spec	1	1	0.90	good
+seed-005	2026-06-02T10:20:00	testplan	0	0	0.72	bad
+seed-006	2026-06-02T10:25:00	spec	1	1	0.93	good	spec-checklist-v2

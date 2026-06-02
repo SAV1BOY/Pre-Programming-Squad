@@ -1,0 +1,5 @@
+# Pre-Programming LEAF gates lock — pins the leaf's own acceptance threshold.
+# Self field excluded from hash: gates_hash.
+acceptance_threshold: 0.88
+mutation_may_lower: false
+gates_hash: "sha256:765793370d84fdf79e8f768ff0ddf3090024f599d308c41d9e474909e2ce66f0"

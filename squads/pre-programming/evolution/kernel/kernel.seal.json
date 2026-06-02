@@ -1,0 +1,30 @@
+{
+  "_doc": "Bootstrap kernel seal. NOT human-approved. See evolution/README.md root-of-trust.",
+  "combined_hash": "sha256:10aabbc2f5bf12ac8753d679fb28eff1756bb57aecf812af6bf2e466d633c8a9",
+  "components": {
+    "fitness_hash": "sha256:c929cf8f246a061d8660e976ad1d507eaf84ec4d5cdbdb7905e0d9eb04364683",
+    "gates_hash": "sha256:765793370d84fdf79e8f768ff0ddf3090024f599d308c41d9e474909e2ce66f0",
+    "meta_hash": "sha256:366aa79a66e613f60e809e4a796fffad128256ca23eb1a3236f481f27b2436d0",
+    "scripts_hash": "sha256:2ef3d9def0195eacafce663e3beeab429797ff11b115ef45eaf9f80330ff4e71",
+    "gate_definitions_hash": "sha256:NA",
+    "data_hash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "loop_scripts_hash": "sha256:77aa0bc483b8bcb471febc159f12a5c453741fa4ddf6b3e683958c5c7bc859d9"
+  },
+  "scripts_manifest": [
+    "evolution/harness_lock.py",
+    "evolution/lineage_audit.py",
+    "scripts/reporting/fitness.py"
+  ],
+  "data_manifest": [],
+  "loop_manifest": [
+    "evolution/selection.py",
+    "evolution/archive.py",
+    "evolution/stagnation.py"
+  ],
+  "status": "PENDING_HUMAN_SEAL",
+  "armed": false,
+  "approved_sig": null,
+  "approved_by": null,
+  "approved_ts": null,
+  "git_commit": "48c47e67bc56458ebd50dce4f9c6a858c4ce2d29"
+}

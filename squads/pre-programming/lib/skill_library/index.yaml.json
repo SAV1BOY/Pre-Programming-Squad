@@ -1,0 +1,11 @@
+{
+  "learned_skills": [
+    {
+      "id": "skill-55e6807b",
+      "fingerprint": "sha256:55e6807bd61dfe9a",
+      "used_count": 2,
+      "origin_task": "seed-006",
+      "file": "lib/skill_library/learned/skill-55e6807b.md"
+    }
+  ]
+}

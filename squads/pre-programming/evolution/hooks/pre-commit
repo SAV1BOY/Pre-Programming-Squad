@@ -1,0 +1,28 @@
+#!/bin/sh
+# HRM Evolution Layer kernel-guard (Pre-Programming leaf).
+# Installed into .git/hooks/ (outside the working tree) by evolution/install_hooks.sh.
+# Blocks commits when the nested leaf kernel fails verification, or when a kernel/security file is
+# staged without a valid human-signed kernel-seal git tag (verified by harness_lock.py guard).
+REPO="$(git rev-parse --show-toplevel)"
+SQUAD="$REPO/squads/pre-programming"
+PY="$(command -v python 2>/dev/null || command -v python3 2>/dev/null)"
+if [ -z "$PY" ]; then
+  echo "[kernel-guard] python not found on PATH; commit blocked."
+  exit 1
+fi
+"$PY" "$SQUAD/evolution/harness_lock.py" verify
+if [ "$?" -ne 0 ]; then
+  echo "[kernel-guard] BLOCKED: leaf kernel tamper detected."
+  echo "[kernel-guard] restore: python squads/pre-programming/evolution/harness_lock.py restore"
+  exit 1
+fi
+if git diff --cached --name-only | grep -Eq '^squads/pre-programming/(evolution/(kernel/|harness_lock\.py)|scripts/reporting/fitness\.py)'; then
+  "$PY" "$SQUAD/evolution/harness_lock.py" guard
+  if [ "$?" -ne 0 ]; then
+    echo "[kernel-guard] BLOCKED: kernel/security file staged without a valid human-signed kernel-seal tag (agent has no key)."
+    echo "[kernel-guard] A human must run: git tag -s kernel-seal-<combined_hash> -m approve"
+    exit 1
+  fi
+  echo "[kernel-guard] kernel/security change authorized by a verified signed tag."
+fi
+exit 0

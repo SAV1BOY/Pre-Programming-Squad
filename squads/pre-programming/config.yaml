@@ -522,3 +522,44 @@ escalation:
     threshold: "Risco de segurança classificado como crítico"
     escalate_to: cybersecurity_squad
     action: "Security assessment mandatório antes de prosseguir"
+
+# ============================================================
+# SECTION 19 — EVOLUTION LAYER (leaf)        # EVOLUTION-ANCHOR: section-19
+# Self-improvement loops (L0 active; L1/L2 disarmed until kernel human-seal + signal).
+# Kernel hash-verified by evolution/harness_lock.py. Additive: evolution.enabled:false restores prior behavior.
+# ============================================================
+evolution:
+  enabled: true
+  role: "leaf"
+  mode: "hill_climb"
+  l1_l2_armed: false
+  kernel:
+    fitness_metric: "gate_pass_rate"          # = first_pass_gates / total_gates (data/metrics/gate-pass-rate.yaml)
+    fitness_direction: "maximize"
+    conformance: true                         # internal-checklist; pair with rework_rate (external) before driving fitness
+    external_outcome_pair: "rework_rate"
+    seal: "evolution/kernel/kernel.seal.json"
+    budget_per_attempt: { max_tokens: 12000, max_seconds: 90, max_cost_usd: 0.20 }
+    diversity_floor: 0.40
+    level1_patience: 10
+    level2_patience: 50
+  archive:
+    location: "data/registries/evolution/"
+    selection: { method: "score_child_prop", novelty_weight: 0.30, keep_stepping_stones: true }
+    update_policy: "keep_all"
+  meta:
+    engine: "gepa"
+    targets: ["templates/*", "checklists-overlay/*"]   # leaf evolves its own templates/overlays only
+    forbidden_targets: ["evolution/kernel/*", "evolution/harness_lock.py", "checklists/*", "config.yaml#quality_gates"]
+    trigger: "on_stagnation"
+  skill_library:                              # Voyager — accumulate competence with use
+    enabled: true
+    crystallize_on: "quality_gate_pass"
+    location: "lib/skill_library/learned/"
+    index: "lib/skill_library/index.yaml"
+    dedup: true
+    consult_before_solving: true
+  operation:
+    never_stop: { semantics: "event_driven_L0 + cadence_driven_L1_L2", l0_trigger: "per_task" }
+    log: "data/metrics/evolution_log.tsv"
+    audit: "data/registries/evolution/lineage.jsonl"
